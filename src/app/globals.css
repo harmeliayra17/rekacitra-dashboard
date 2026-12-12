@@ -31,9 +31,13 @@ button:enabled, summary { cursor: pointer; }
 .topbar { display: flex; min-height: 66px; align-items: center; justify-content: space-between; gap: 24px; }
 .brand { display: inline-flex; align-items: center; gap: 10px; font-size: 22px; font-weight: 700; line-height: 1.2; letter-spacing: -.055em; }
 .brand img { border-radius: 7px; }
+.topbar-actions { display: flex; align-items: center; gap: 18px; }
 .topbar nav { display: flex; gap: 26px; color: var(--muted); font-weight: 500; font-size: 12px; }
 .topbar nav a { padding-block: 7px; }
 .topbar nav a:hover, .topbar nav a:focus-visible { color: var(--blue-dark); text-decoration: underline; text-underline-offset: 4px; }
+.language-toggle { flex: none; display: flex; align-items: center; gap: 2px; min-height: 34px; padding: 3px; border: 1px solid var(--line); border-radius: 8px; background: #f0f4f8; color: var(--muted); font-size: 11px; font-weight: 600; }
+.language-toggle span { min-width: 24px; padding: 3px; text-align: center; border-radius: 5px; }
+.language-toggle .active-language { background: var(--blue-dark); color: var(--white); }
 
 .intro { display: grid; grid-template-columns: minmax(0, 1.13fr) minmax(0, .87fr); gap: clamp(15px, 3vw, 43px); align-items: center; margin-block: 22px 16px; padding: clamp(21px, 3vw, 39px); border-radius: 13px; background: #142e47; color: #f6f9fc; }
 .intro-copy h1 { max-width: 625px; font-size: clamp(32px, 4.3vw, 58px); font-weight: 600; line-height: 1.07; letter-spacing: -.06em; }
@@ -48,6 +52,107 @@ button:enabled, summary { cursor: pointer; }
 .example-pair img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; }
 .example-pair span { position: absolute; left: 6px; bottom: 6px; padding: 2px 6px; border-radius: 3px; background: #142e47ed; color: #fff; font-size: 10px; font-weight: 500; }
 .intro-example figcaption { margin-top: 4px; color: #c6d9ea; font-size: 10px; text-align: right; }
+
+.opening-clouds { display: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .opening-clouds {
+    display: grid;
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    place-items: center;
+    overflow: hidden;
+    isolation: isolate;
+    pointer-events: none;
+    animation: finish-opening 1.5s both;
+  }
+  .opening-clouds::before,
+  .opening-clouds::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: -10%;
+    background:
+      radial-gradient(ellipse at 39% 47%, #f9fcff 0%, #ecf5fc 26%, transparent 62%),
+      linear-gradient(125deg, #dcecf7bb, #f7fbffdb),
+      url("/palembang-optik.webp") center / cover no-repeat;
+  }
+  .opening-clouds::before { mask-image: linear-gradient(90deg, #000 49%, transparent 67%); animation: cloud-bank-left 1.45s both ease-in-out; }
+  .opening-clouds::after { mask-image: linear-gradient(270deg, #000 49%, transparent 67%); animation: cloud-bank-right 1.45s both ease-in-out; }
+  .opening-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #142e47;
+    font-size: clamp(27px, 5vw, 38px);
+    font-weight: 700;
+    letter-spacing: -.05em;
+    animation: opening-brand-reveal 1.18s both cubic-bezier(.3, .12, .22, 1);
+  }
+  .opening-brand img { border-radius: 10px; }
+  .intro-copy { animation: surface-rise .58s .7s both ease-out; }
+  .example-reveal::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: url("/palembang-optik.webp") center / cover no-repeat;
+    animation: reveal-satellite-surface 1.6s .75s both cubic-bezier(.38, .1, .27, 1);
+  }
+  .example-reveal > span {
+    z-index: 1;
+    animation: reveal-satellite-caption .28s 1.93s both ease-out;
+  }
+  .comparison { animation: surface-rise .42s both ease-out; }
+  .quality-report { animation: surface-rise .4s .08s both ease-out; }
+  .intro-action, .run-button, .download-button, .language-toggle, .dropzone { transition: background-color .18s, border-color .18s, box-shadow .18s, transform .18s; }
+  .intro-action:hover, .download-button:hover { transform: translateY(-2px); }
+  .is-processing { position: relative; overflow: hidden; }
+  .is-processing::before { content: ""; position: absolute; top: 0; left: 0; width: 29%; height: 3px; border-radius: 2px; background: #2a77c3; animation: radar-sweep 1.6s infinite ease-in-out; }
+}
+
+@keyframes finish-opening {
+  0%, 85% { visibility: visible; }
+  100% { visibility: hidden; }
+}
+
+@keyframes cloud-bank-left {
+  0%, 23% { opacity: 1; transform: translateX(0); }
+  100% { opacity: 0; transform: translateX(-59%); }
+}
+
+@keyframes cloud-bank-right {
+  0%, 23% { opacity: 1; transform: translateX(0); }
+  100% { opacity: 0; transform: translateX(59%); }
+}
+
+@keyframes opening-brand-reveal {
+  0% { opacity: 0; transform: scale(.94); }
+  24%, 51% { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: scale(1.04); }
+}
+
+@keyframes surface-rise {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes radar-sweep {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(345%); }
+}
+
+@keyframes reveal-satellite-surface {
+  0%, 23% { opacity: 1; clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }
+  60% { opacity: .88; clip-path: polygon(58% 0, 100% 0, 100% 100%, 31% 100%); }
+  100% { opacity: 0; clip-path: polygon(100% 0, 100% 0, 100% 100%, 100% 100%); }
+}
+
+@keyframes reveal-satellite-caption {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
 
 .workspace { display: grid; grid-template-columns: minmax(266px, 318px) minmax(0, 1fr); gap: 16px; align-items: start; }
 .panel { min-width: 0; background: var(--white); border: 1px solid var(--line); border-radius: 8px; padding: 19px; }
@@ -162,7 +267,8 @@ button:enabled, summary { cursor: pointer; }
   .topbar { min-height: 54px; gap: 12px; }
   .brand { font-size: 18px; }
   .brand img { width: 30px; height: 30px; }
-  .topbar nav { gap: 12px; font-size: 10px; }
+  .topbar-actions { gap: 8px; }
+  .topbar nav { gap: 2px 9px; flex-wrap: wrap; justify-content: flex-end; font-size: 10px; }
   .intro { display: block; margin-block: 14px 12px; padding: 16px; }
   .intro-copy h1 { max-width: 350px; font-size: 34px; }
   .intro-copy p { margin-top: 8px; font-size: 11px; }
